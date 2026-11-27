@@ -1,7 +1,6 @@
 # ue-capture-toolset
 
-[![PyPI version](https://img.shields.io/pypi/v/trysac-ue-capture-toolset)](https://pypi.org/project/trysac-ue-capture-toolset/)
-[![License: MIT](https://img.shields.io/pypi/l/trysac-ue-capture-toolset)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Trysac/u802-ue-capture-toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u802-ue-capture-toolset/actions/workflows/ci.yml)
 
 Pure core and Unreal adapter for reproducible captures with JSON sidecars, bug evidence and Markdown contact sheets.
