@@ -33,9 +33,9 @@ check is `tests/ue_smoke.py` (see [docs/TESTING.md](docs/TESTING.md)).
 ## Install as a Python library
 
 ```sh
-pip install trysac-ue-capture-toolset
+pip install "git+https://github.com/Trysac/u802-ue-capture-toolset"
 # or
-uv add trysac-ue-capture-toolset
+uv add "git+https://github.com/Trysac/u802-ue-capture-toolset"
 ```
 
 Requires Python 3.10 or newer. No runtime dependencies. The import name is `ue_capture_toolset`.
