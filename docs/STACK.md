@@ -12,7 +12,7 @@
 | pytest + pytest-cov | Test runner with branch coverage. |
 | hypothesis (dev) | Property tests, version >=6.100,<7. |
 | gitleaks | Secret scanning. |
-| GitHub Actions + Dependabot | CI and dependency updates. |
+| GitHub Actions | CI. |
 
 ## Discarded
 
