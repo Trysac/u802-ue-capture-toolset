@@ -19,7 +19,7 @@ The core performs no I/O except reading `.git` files in a given folder. The adap
 
 - Files in the Saved folder are trusted; the library does not authenticate them.
 - Log content is shown in reports as given after flattening; secrets in logs are not removed.
-- The adapter, MCP layer and plugin shell are unverified inside Unreal; behaviour of the real `unreal` API is tested only against a fake.
+- The adapter, MCP layer and plugin shell passed the smoke run in Unreal Editor 5.8.4 only; other engine versions are untested.
 - Symlinks inside the Saved folder are resolved, but no further hardening against races (TOCTOU) is applied.
 - `read_git_commit` trusts the content of `.git` files it reads.
 

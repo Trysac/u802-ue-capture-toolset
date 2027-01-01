@@ -1,0 +1,128 @@
+{
+  "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+  "date": "2027-01-01",
+  "map": "/Engine/Maps/Templates/Template_Default",
+  "size": [
+    1920,
+    1080
+  ],
+  "limits": {
+    "tolerance": 8,
+    "percent": 0.1,
+    "region_px": 64,
+    "mean": 0.5
+  },
+  "still_cvars": {
+    "r.VolumetricCloud": 0,
+    "r.EyeAdaptationQuality": 0,
+    "r.AntiAliasingMethod": 0,
+    "r.Tonemapper.GrainQuantization": 0,
+    "r.FilmGrain": 0
+  },
+  "measures": [
+    {
+      "scene": "default",
+      "pair": "equal",
+      "exit_code": 1,
+      "percent": 14.7785,
+      "region_px": 49939,
+      "mean": 4.6269
+    },
+    {
+      "scene": "default",
+      "pair": "light_plus_5",
+      "exit_code": 1,
+      "percent": 14.2715,
+      "region_px": 44157,
+      "mean": 4.8725
+    },
+    {
+      "scene": "clouds_off",
+      "pair": "equal",
+      "exit_code": 1,
+      "percent": 0.2772,
+      "region_px": 28,
+      "mean": 1.221
+    },
+    {
+      "scene": "clouds_off",
+      "pair": "light_plus_5",
+      "exit_code": 1,
+      "percent": 0.3509,
+      "region_px": 1624,
+      "mean": 1.2838
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run1",
+      "pair": "equal",
+      "exit_code": 1,
+      "percent": 0.1448,
+      "region_px": 64,
+      "mean": 0.7046
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run1",
+      "pair": "light_plus_5",
+      "exit_code": 1,
+      "percent": 0.6713,
+      "region_px": 825,
+      "mean": 4.3264
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run1",
+      "pair": "restored",
+      "exit_code": 1,
+      "percent": 0.2312,
+      "region_px": 116,
+      "mean": 0.8052
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run2",
+      "pair": "equal",
+      "exit_code": 1,
+      "percent": 0.2902,
+      "region_px": 735,
+      "mean": 0.738
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run2",
+      "pair": "light_plus_5",
+      "exit_code": 1,
+      "percent": 0.0547,
+      "region_px": 3,
+      "mean": 4.3046
+    },
+    {
+      "scene": "clouds_off_exposure_fixed_run2",
+      "pair": "restored",
+      "exit_code": 1,
+      "percent": 0.1993,
+      "region_px": 1571,
+      "mean": 0.7831
+    },
+    {
+      "scene": "still",
+      "pair": "equal",
+      "exit_code": 0,
+      "percent": 0.0,
+      "region_px": 0,
+      "mean": 0.2708
+    },
+    {
+      "scene": "still",
+      "pair": "light_plus_5",
+      "exit_code": 1,
+      "percent": 0.0,
+      "region_px": 0,
+      "mean": 4.309
+    },
+    {
+      "scene": "still",
+      "pair": "restored",
+      "exit_code": 0,
+      "percent": 0.0,
+      "region_px": 0,
+      "mean": 0.2708
+    }
+  ]
+}

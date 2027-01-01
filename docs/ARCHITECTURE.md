@@ -46,7 +46,7 @@ AI agent --MCP--> Unreal MCP server --> Toolset Registry
   with `set_level_viewport_camera_info` when present and otherwise spawns a camera actor inside a
   `ScopedEditorTransaction`.
 - The real-engine check is `tests/ue_smoke.py` plus the manual steps in `docs/TESTING.md`. The
-  plugin is tested in CI against fakes only and has not yet been verified inside Unreal.
+  plugin is tested in CI against fakes; the smoke run passed inside UE 5.8.4 (`evidence/`).
 
 ## Decisions
 
