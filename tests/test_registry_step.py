@@ -117,6 +117,19 @@ def test_evidence_has_no_machine_paths(tmp_path: Path) -> None:
     assert "saved_dir" not in data
 
 
+def test_sanitize_paths_with_spaces() -> None:
+    for sample in (
+        'File "C:\\Users\\Bob Lee\\my game\\x y.py", line 3',
+        "cannot open C:/Users/Bob Lee/my game/x.py",
+        "cannot open /home/bob lee/my game/x.py",
+        "cannot open \\\\server\\Bob Lee\\x.py",
+    ):
+        out = ss.sanitize_text(sample)
+        assert "<path>" in out
+        for leaked in ("Bob", "bob", "Lee", "lee", "game", "server", "x.py", "y.py"):
+            assert leaked not in out, out
+
+
 def test_sanitize_neighbours() -> None:
     assert ss.sanitize_text("http://example.test/a") == "http://example.test/a"
     assert ss.sanitize_text("/Game/Maps/Main") == "/Game/Maps/Main"

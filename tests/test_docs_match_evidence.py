@@ -18,6 +18,7 @@ def is_green(evidence: dict[str, Any]) -> bool:
     steps = evidence.get("steps") or []
     return (
         bool(steps)
+        and steps[0].get("step") == "registry"
         and all(s.get("ok") is True for s in steps)
         and evidence.get("passed") == evidence.get("total") == len(steps)
     )
@@ -60,7 +61,7 @@ def write_evidence(directory: Path, name: str, steps: list[bool], date: str = "2
         "date": date,
         "passed": sum(steps),
         "total": len(steps),
-        "steps": [{"step": f"s{i}", "ok": ok} for i, ok in enumerate(steps)],
+        "steps": [{"step": f"s{i}" if i else "registry", "ok": ok} for i, ok in enumerate(steps)],
     }
     (directory / name).write_text(json.dumps(data), encoding="utf-8")
 
@@ -109,3 +110,9 @@ def test_green_evidence_requires_engine_date_and_untested(tmp_path: Path) -> Non
 def test_empty_steps_are_not_green() -> None:
     assert not is_green({"steps": [], "passed": 0, "total": 0})
     assert not is_green({"steps": [{"ok": True}], "passed": 0, "total": 1})
+
+
+def test_registry_must_be_the_first_step() -> None:
+    steps = [{"step": "capture", "ok": True}, {"step": "registry", "ok": True}]
+    assert not is_green({"steps": steps, "passed": 2, "total": 2})
+    assert is_green({"steps": steps[::-1], "passed": 2, "total": 2})

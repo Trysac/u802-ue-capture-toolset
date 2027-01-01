@@ -31,8 +31,10 @@ CAPTURE_FUNCTIONS = (
     "build_contact_sheet_md",
 )
 
-_DRIVE = re.compile(r"(?<![A-Za-z])[A-Za-z]:[\\/][^\s\"'<>|]*")
-_UNIX_HOME = re.compile(r"/(?:Users|home)/[^\s\"'<>|]*")
+# Paths may hold spaces: a quoted path ends at its quote, a bare one at its last folder and name.
+_START = r"(?:\b[A-Za-z]:/|(?<![:\w/])//|/(?:Users|home)/)"
+_QUOTED = re.compile(r"(?<=[\"'])" + _START + r"[^\"'\n]*")
+_BARE = re.compile(_START + r"(?:[^/<>\"'\n]*/)*[^\s<>\"']*")
 _CONTROL = re.compile(r"[\x00-\x1f]")
 _HEX = re.compile(r"^[0-9a-f]{7,40}$")
 
@@ -113,9 +115,8 @@ def read_commit(repo_root: Path, env: Mapping[str, str] | None = None) -> str | 
 
 def sanitize_text(text: str) -> str:
     """Remove machine paths, backslashes, double quotes and control characters."""
-    text = _DRIVE.sub("<path>", text)
-    text = _UNIX_HOME.sub("<path>", text)
-    text = text.replace("\\", "/").replace('"', "'")
+    text = text.replace("\\", "/")
+    text = _BARE.sub("<path>", _QUOTED.sub("<path>", text)).replace('"', "'")
     text = text.replace("\r", "").replace("\n", " | ")
     return _CONTROL.sub(" ", text)
 
