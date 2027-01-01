@@ -8,7 +8,7 @@ tests/ue_smoke.py ran inside the editor without first confirming that the toolse
 
 ## Decision
 
-The smoke script starts with a 'registry' step that reads the Toolset Registry JSON, matches names by last dot-separated segment, and requires the four toolsets plus the 7 CaptureToolset functions. Logic lives in tests/smoke_support.py so pytest can test it with a fake unreal module. The script writes a path-sanitized evidence-<date>.json that a person copies into evidence/. A docs test compares the docs with the newest evidence file.
+The smoke script starts with a 'registry' step that reads the Toolset Registry JSON, matches names by last dot-separated segment, and requires the four toolsets plus the 7 CaptureTools functions. Logic lives in tests/smoke_support.py so pytest can test it with a fake unreal module. The script writes a path-sanitized evidence-<date>.json that a person copies into evidence/. A docs test compares the docs with the newest evidence file.
 
 ## Consequences
 

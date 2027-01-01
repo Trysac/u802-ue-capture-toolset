@@ -11,8 +11,11 @@ Agents building games in Unreal Engine 5.8 need reproducible screenshots for dev
 
 ## Install in Unreal Engine (the MCP toolset)
 
-> **Not tested inside Unreal yet.** Every test runs against a fake `unreal` module, and there is no published
-> release. Run `tests/ue_smoke.py` in the editor first, on a copy of your project.
+> Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the
+> four toolsets of this family installed together: 15/15 smoke steps passed
+> (`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other
+> operating systems, and captures during Play In Editor. There is no published release. Run
+> `tests/ue_smoke.py` on a copy of your project first.
 
 1. Build the plugin: `uv run python tools/build_plugin.py`. It
    creates `dist/CaptureToolset-<version>.zip`.
@@ -30,8 +33,8 @@ Agents building games in Unreal Engine 5.8 need reproducible screenshots for dev
 
 Requirements: Unreal Engine 5.8 with the experimental Unreal MCP and Toolset Registry plugins.
 Python only, nothing to compile. Status: the logic, the MCP layer and the plugin shell are tested
-in CI against a fake `unreal` module; they have not yet been verified inside Unreal. The in-editor
-check is `tests/ue_smoke.py` (see [docs/TESTING.md](docs/TESTING.md)).
+in CI against a fake `unreal` module; the in-editor check, passed on UE 5.8.4, is
+`tests/ue_smoke.py` (see [docs/TESTING.md](docs/TESTING.md)).
 
 ## Install as a Python library
 
@@ -56,7 +59,7 @@ print(capture_path("Saved", label="hero shot", at=datetime(2026, 11, 8, 9, 5, 7)
 print(recent_errors("LogTemp: Error: boom\nLogTemp: Warning: ok"))  # ['LogTemp: Error: boom']
 ```
 
-Inside the Unreal editor, pass the `unreal` module as `ue` to the adapter functions (`capture_viewport`, `poll_capture`). These calls are verified only against a fake module, not inside Unreal.
+These calls are tested against a fake module in CI and by the smoke run inside UE 5.8.4.
 
 `ue_capture_toolset.mcp` exposes the same operations with flat, JSON-friendly parameters and a JSON string result (first key `summary`; errors come back as `{"summary": "error: ...", "error": {...}}` instead of raising). It takes the Saved folder from `unreal.Paths.project_saved_dir()`, identifies captures by a `capture_id` (image path relative to Saved) and adds `capture_status`, a non-blocking check for the asynchronous `HighResShot`. The plugin's toolset class forwards to it.
 

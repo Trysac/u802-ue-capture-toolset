@@ -2,6 +2,8 @@
 
 > Pure core and Unreal adapter for reproducible captures with JSON sidecars, bug evidence and Markdown contact sheets. Python package `trysac-ue-capture-toolset`, import name `ue_capture_toolset`, MIT licensed, Python >= 3.10, no runtime dependencies.
 
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the four toolsets of this family installed together: 15/15 smoke steps passed (`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other operating systems, and captures during Play In Editor.
+
 ## Docs
 
 - [README](README.md): problem, install, usage example, public API

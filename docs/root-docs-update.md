@@ -1,32 +1,19 @@
-# Root documentation update (copy by hand)
+# Root documentation status
 
-The root `README.md`, `llms.txt` and `AGENTS.md` are outside the allowed paths of this change. The
-maintainer copies the text below into them.
+`README.md`, `llms.txt` and `AGENTS.md` carry this text since 2027-01-01.
 
-## Status line for README.md and llms.txt
+## Status
 
-Not tested inside Unreal yet. The pytest suite covers the Python package; the in-editor smoke test
-`tests/ue_smoke.py` has not produced saved evidence. Until a JSON file exists in `evidence/`, make
-no claim about an engine run.
+Tested inside Unreal Editor `5.8.4-58902052+++UE5+Release-5.8` on Windows on 2027-01-01, with the
+four toolsets of this family installed together: 15/15 smoke steps passed
+(`evidence/evidence-2027-01-01.json`). Not tested: other engine versions, packaged builds, other
+operating systems, and captures during Play In Editor.
 
-## Smoke test paragraph for README.md
+The evidence file records commit `314df7f`, which belongs to the pull request branch; the squash
+merge gives `main` a different commit with the same source.
 
-Run `py "<repo>/tests/ue_smoke.py"` in the Unreal Output Log with the four plugins installed in one
-project: AssetIntakeToolset, CaptureToolset, RenderProfilesToolset and PerfProbeToolset. The first
-step, `registry`, reads the Toolset Registry and fails, naming what is missing, unless all four
-toolsets are registered and CaptureToolset exposes `capture_viewport`, `capture_status`,
-`capture_pair`, `capture_series`, `capture_bug`, `list_captures` and `build_contact_sheet_md`. The
-script writes `Saved/Smoke/evidence-<date>.json` (repo, commit, engine, date, passed, total, steps)
-with no machine paths. Copy that file into `evidence/`; never write it by hand.
+## When to change it
 
-## Line for AGENTS.md
-
-- `tests/ue_smoke.py` runs only inside the editor. Only its output may be copied into `evidence/`.
-  Docs may state an engine result only when a file in `evidence/` shows it; `tests/test_docs_match_evidence.py`
-  enforces this.
-
-## After an all-green evidence file exists
-
-Replace the status line with one that states the evidence `engine`, its `date` and what was not
-tested (for example Play In Editor captures or engine versions other than the one recorded). If the
-evidence has a failed step, keep the status line above and do not claim a successful run.
+After a new all-green run, copy its JSON to `evidence/`, then update the engine version, the date
+and the step count here and in the three root files. `tests/test_docs_match_evidence.py` fails when
+this file does not match the newest evidence.

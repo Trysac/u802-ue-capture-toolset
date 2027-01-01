@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import smoke_support as ss
 
-TOOLSETS = ["AssetIntakeToolset", "CaptureToolset", "RenderProfilesToolset", "PerfProbeToolset"]
+TOOLSETS = ["AssetIntakeTools", "CaptureTools", "RenderProfileTools", "PerfProbeTools"]
 
 
 def fake_unreal(data: Any, raw: Any = None) -> Any:
@@ -26,7 +26,7 @@ def registry(without: str = "", drop_toolset: str = "") -> list[dict[str, Any]]:
     for i, name in enumerate(TOOLSETS):
         if name == drop_toolset:
             continue
-        fns = list(ss.CAPTURE_FUNCTIONS) if name == "CaptureToolset" else ["other"]
+        fns = list(ss.CAPTURE_FUNCTIONS) if name == "CaptureTools" else ["other"]
         fns = [f for f in fns if f != without]
         qualified = f"mod{i}.{name}" if i % 2 else f"pkg.toolsets.mod{i}.{name}"
         out.append(
@@ -52,26 +52,26 @@ def test_removed_function_fails_and_names_it() -> None:
 
 
 def test_missing_toolset_names_it() -> None:
-    result = ss.registry_step(fake_unreal(registry(drop_toolset="PerfProbeToolset")))
+    result = ss.registry_step(fake_unreal(registry(drop_toolset="PerfProbeTools")))
     assert result["ok"] is False
-    assert "PerfProbeToolset" in result["error"]
+    assert "PerfProbeTools" in result["error"]
 
 
 def test_missing_capture_toolset_names_all_functions() -> None:
-    result = ss.registry_step(fake_unreal(registry(drop_toolset="CaptureToolset")))
+    result = ss.registry_step(fake_unreal(registry(drop_toolset="CaptureTools")))
     assert result["ok"] is False
-    assert "toolset CaptureToolset" in result["error"]
-    assert "CaptureToolset.list_captures" in result["error"]
+    assert "toolset CaptureTools" in result["error"]
+    assert "CaptureTools.list_captures" in result["error"]
 
 
 def test_string_tools_and_bad_entries() -> None:
     data: list[Any] = [
-        {"name": "a.CaptureToolset", "tools": list(ss.CAPTURE_FUNCTIONS)},
+        {"name": "a.CaptureTools", "tools": list(ss.CAPTURE_FUNCTIONS)},
         "junk",
         {"name": 3},
-        {"name": "AssetIntakeToolset", "tools": "notalist"},
-        {"name": "x.RenderProfilesToolset", "tools": [1, {"name": 2}]},
-        {"name": "PerfProbeToolset"},
+        {"name": "AssetIntakeTools", "tools": "notalist"},
+        {"name": "x.RenderProfileTools", "tools": [1, {"name": 2}]},
+        {"name": "PerfProbeTools"},
     ]
     assert ss.registry_step(fake_unreal(data))["ok"] is True
 

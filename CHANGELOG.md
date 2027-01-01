@@ -10,8 +10,13 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Add `python -m ue_capture_toolset compare` (difference image, `capture-diff.v1` and `tool-report.v1` reports, exit codes 0/1/2/3), a `capture.v1` `.c4.json` record next to every capture, the `compare_command` MCP function and `docs/LIMITATIONS.md`.
-- Smoke test now starts with a Toolset Registry check of the four toolsets and the 7 CaptureToolset functions, writes a path-free evidence JSON, and a docs test keeps engine claims in line with evidence/.
+- Smoke test now starts with a Toolset Registry check of the four toolsets and the 7 CaptureTools functions, writes a path-free evidence JSON, and a docs test keeps engine claims in line with evidence/.
 
+### Fixed
+
+- The smoke test asserts the names the engine registry reports (class names, not plugin names).
+- Docs state the smoke run of 2027-01-01 in Unreal Editor 5.8.4, with its JSON in `evidence/`.
+- `docs/COMPARE.md` lists the console variables that make equal captures pass, with measurements.
 
 ## [0.2.0] - 2026-11-08
 

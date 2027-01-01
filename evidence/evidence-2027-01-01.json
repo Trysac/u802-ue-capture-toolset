@@ -1,0 +1,299 @@
+{
+  "repo": "u802-ue-capture-toolset",
+  "commit": "314df7f55d3d58d85390f3b00a98e37fcfd59844",
+  "engine": "5.8.4-58902052+++UE5+Release-5.8",
+  "date": "2027-01-01",
+  "finished": true,
+  "passed": 15,
+  "total": 15,
+  "steps": [
+    {
+      "step": "registry",
+      "ok": true,
+      "result": {
+        "ok": true,
+        "registered_toolsets": [
+          "AgentSkillToolset",
+          "AssetIntakeTools",
+          "CaptureTools",
+          "FabToolset",
+          "PerfProbeTools",
+          "RenderProfileTools"
+        ],
+        "capture_functions": [
+          "build_contact_sheet_md",
+          "capture_bug",
+          "capture_pair",
+          "capture_series",
+          "capture_status",
+          "capture_viewport",
+          "list_captures"
+        ],
+        "missing": []
+      },
+      "seconds": 0.003
+    },
+    {
+      "step": "api: editor",
+      "ok": true,
+      "result": {
+        "api": "UnrealEditorSubsystem"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "api: actors",
+      "ok": true,
+      "result": {
+        "api": "EditorActorSubsystem"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "api: level",
+      "ok": true,
+      "result": {
+        "api": "LevelEditorSubsystem"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "api: set_level_viewport_camera_info",
+      "ok": true,
+      "result": {
+        "present": true
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "api: pie world (null outside PIE)",
+      "ok": true,
+      "result": {
+        "pie": "None"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "toolset module imports",
+      "ok": true,
+      "result": {
+        "module": "capture_toolset_mcp"
+      },
+      "seconds": 0.0
+    },
+    {
+      "step": "capture_viewport",
+      "ok": true,
+      "result": {
+        "summary": "Requested 1920x1080 capture of viewport: pending 022341-smoke-viewport.png",
+        "capture_id": "Captures/2027-01-01/022341-smoke-viewport.png",
+        "status": "pending",
+        "camera": "viewport",
+        "resolution": "1920x1080",
+        "image_path": "<path>",
+        "sidecar_path": "<path>"
+      },
+      "seconds": 0.008
+    },
+    {
+      "step": "ready: Captures/2027-01-01/022341-smoke-viewport.png",
+      "ok": true,
+      "result": {
+        "summary": "1 of 1 ready",
+        "done": true,
+        "ready": 1,
+        "pending": 0,
+        "timeout": 0,
+        "captures": [
+          {
+            "capture_id": "Captures/2027-01-01/022341-smoke-viewport.png",
+            "status": "ready",
+            "image_path": "<path>"
+          }
+        ]
+      }
+    },
+    {
+      "step": "capture_pair",
+      "ok": true,
+      "result": {
+        "summary": "Pair: before Captures/2027-01-01/022341-smoke-viewport.png, after 022342-smoke-after.png (pending)",
+        "capture_id": "Captures/2027-01-01/022342-smoke-after.png",
+        "status": "pending",
+        "camera": "viewport",
+        "resolution": "1920x1080",
+        "image_path": "<path>",
+        "sidecar_path": "<path>",
+        "before_id": "Captures/2027-01-01/022341-smoke-viewport.png"
+      },
+      "seconds": 0.005
+    },
+    {
+      "step": "ready: Captures/2027-01-01/022342-smoke-after.png",
+      "ok": true,
+      "result": {
+        "summary": "1 of 1 ready",
+        "done": true,
+        "ready": 1,
+        "pending": 0,
+        "timeout": 0,
+        "captures": [
+          {
+            "capture_id": "Captures/2027-01-01/022342-smoke-after.png",
+            "status": "ready",
+            "image_path": "<path>"
+          }
+        ]
+      }
+    },
+    {
+      "step": "capture_bug",
+      "ok": true,
+      "result": {
+        "summary": "Bug report (low, editor) with 0 recent errors: 022343-bug.md",
+        "capture_id": "Captures/2027-01-01/022343-bug.png",
+        "status": "pending",
+        "camera": "viewport",
+        "resolution": "1920x1080",
+        "image_path": "<path>",
+        "sidecar_path": "<path>",
+        "report_path": "<path>",
+        "error_count": 0,
+        "mode": "editor",
+        "player_location": null,
+        "player_rotation": null,
+        "markdown": "# Bug: Smoke bug |  | - **Severity:** low | - **Map:** /Temp/Untitled_1.Untitled_1 | - **Camera:** viewport | - **Location:** (-1412.17, 24.16, 270.28) | - **Rotation:** (3.36, -0.56, 0.00) | - **Mode:** editor | - **Resolution:** 1920x1080 | - **Commit:** unknown | - **Captured at:** 2027-01-01T02:23:43 |  | ![Smoke bug](022343-bug.png) |  | ## Quality preset |  | - `sg.AntiAliasingQuality`: 1 | - `sg.EffectsQuality`: 1 | - `sg.FoliageQuality`: 1 | - `sg.GlobalIlluminationQuality`: 1 | - `sg.PostProcessQuality`: 1 | - `sg.ReflectionQuality`: 1 | - `sg.ShadingQuality`: 1 | - `sg.ShadowQuality`: 1 | - `sg.TextureQuality`: 1 | - `sg.ViewDistanceQuality`: 1 |  | ## Recent errors |  | - none recorded |  | ## Notes |  | > from ue_smoke.py | "
+      },
+      "seconds": 0.008
+    },
+    {
+      "step": "ready: Captures/2027-01-01/022343-bug.png",
+      "ok": true,
+      "result": {
+        "summary": "1 of 1 ready",
+        "done": true,
+        "ready": 1,
+        "pending": 0,
+        "timeout": 0,
+        "captures": [
+          {
+            "capture_id": "Captures/2027-01-01/022343-bug.png",
+            "status": "ready",
+            "image_path": "<path>"
+          }
+        ]
+      }
+    },
+    {
+      "step": "list_captures",
+      "ok": true,
+      "result": {
+        "summary": "10 of 10 matching captures, 0 skipped",
+        "captures": [
+          {
+            "capture_id": "Captures/2027-01-01/013200-smoke-viewport.png",
+            "label": "smoke viewport",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:32:00",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/013202-smoke-after.png",
+            "label": "smoke-after",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:32:02",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/014714-smoke-viewport.png",
+            "label": "smoke viewport",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:47:14",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/014715-smoke-after.png",
+            "label": "smoke-after",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:47:15",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/015422-smoke-viewport.png",
+            "label": "smoke viewport",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:54:22",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/015423-smoke-after.png",
+            "label": "smoke-after",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T01:54:23",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/020832-smoke-viewport.png",
+            "label": "smoke viewport",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T02:08:32",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/020833-smoke-after.png",
+            "label": "smoke-after",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T02:08:33",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/022341-smoke-viewport.png",
+            "label": "smoke viewport",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T02:23:41",
+            "resolution": "1920x1080",
+            "git_commit": null
+          },
+          {
+            "capture_id": "Captures/2027-01-01/022342-smoke-after.png",
+            "label": "smoke-after",
+            "map": "/Temp/Untitled_1.Untitled_1",
+            "camera": "viewport",
+            "captured_at": "2027-01-01T02:23:42",
+            "resolution": "1920x1080",
+            "git_commit": null
+          }
+        ],
+        "skipped": 0
+      },
+      "seconds": 0.004
+    },
+    {
+      "step": "build_contact_sheet_md",
+      "ok": true,
+      "result": {
+        "summary": "contact sheet with 3 captures (567 chars)",
+        "content": "# Smoke |  | 3 captures. |  | ## 1. smoke viewport |  | ![smoke viewport](Captures/2027-01-01/022341-smoke-viewport.png) |  | - Map: /Temp/Untitled_1.Untitled_1 | - Camera: viewport | - Captured at: 2027-01-01T02:23:41 | - Commit: unknown |  | ## 2. smoke-after |  | ![smoke-after](Captures/2027-01-01/022342-smoke-after.png) |  | - Map: /Temp/Untitled_1.Untitled_1 | - Camera: viewport | - Captured at: 2027-01-01T02:23:42 | - Commit: unknown |  | ## 3. bug |  | ![bug](Captures/2027-01-01/022343-bug.png) |  | - Map: /Temp/Untitled_1.Untitled_1 | - Camera: viewport | - Captured at: 2027-01-01T02:23:43 | - Commit: unknown | ",
+        "count": 3
+      },
+      "seconds": 0.002
+    }
+  ]
+}
