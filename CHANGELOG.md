@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Smoke test now starts with a Toolset Registry check of the four toolsets and the 7 CaptureToolset functions, writes a path-free evidence JSON, and a docs test keeps engine claims in line with evidence/.
+
+
 ## [0.2.0] - 2026-11-08
 
 ### Added
