@@ -12,9 +12,9 @@ no claim about an engine run.
 ## Smoke test paragraph for README.md
 
 Run `py "<repo>/tests/ue_smoke.py"` in the Unreal Output Log with the four plugins installed in one
-project: AssetIntakeToolset, CaptureToolset, RenderProfilesToolset and PerfProbeToolset. The first
+project: AssetIntakeTools, CaptureTools, RenderProfileTools and PerfProbeTools. The first
 step, `registry`, reads the Toolset Registry and fails, naming what is missing, unless all four
-toolsets are registered and CaptureToolset exposes `capture_viewport`, `capture_status`,
+toolsets are registered and CaptureTools exposes `capture_viewport`, `capture_status`,
 `capture_pair`, `capture_series`, `capture_bug`, `list_captures` and `build_contact_sheet_md`. The
 script writes `Saved/Smoke/evidence-<date>.json` (repo, commit, engine, date, passed, total, steps)
 with no machine paths. Copy that file into `evidence/`; never write it by hand.

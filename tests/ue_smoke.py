@@ -4,7 +4,7 @@ Output Log > Cmd > Python:  py "<repo>/tests/ue_smoke.py"
 It writes ``<Project>/Saved/Smoke/u802-ue-capture-toolset.json`` with one entry per step, and a
 path-free copy ``Saved/Smoke/evidence-<date>.json`` (repo, commit, engine, date, passed, total,
 steps) that a person copies into ``evidence/`` after the run. The first step, ``registry``,
-confirms in the Toolset Registry that the four toolsets and the 7 CaptureToolset functions are
+confirms in the Toolset Registry that the four toolsets and the 7 CaptureTools functions are
 registered. Because HighResShot is asynchronous, capture steps run one at a time from a Slate
 post-tick callback: each waits (without blocking the game thread) until the previous capture is
 ready or timed out. The reports are rewritten after every step; ``finished`` is true at the end.

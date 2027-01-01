@@ -16,10 +16,10 @@ from pathlib import Path
 from typing import Any
 
 EXPECTED_TOOLSETS = (
-    "AssetIntakeToolset",
-    "CaptureToolset",
-    "RenderProfilesToolset",
-    "PerfProbeToolset",
+    "AssetIntakeTools",
+    "CaptureTools",
+    "RenderProfileTools",
+    "PerfProbeTools",
 )
 CAPTURE_FUNCTIONS = (
     "capture_viewport",
@@ -70,8 +70,8 @@ def registry_step(unreal: Any) -> dict[str, Any]:
                 _tool_names(entry.get("tools"))
             )
     missing: list[str] = [f"toolset {n}" for n in EXPECTED_TOOLSETS if n not in registered]
-    have = registered.get("CaptureToolset", set())
-    missing += [f"function CaptureToolset.{f}" for f in CAPTURE_FUNCTIONS if f not in have]
+    have = registered.get("CaptureTools", set())
+    missing += [f"function CaptureTools.{f}" for f in CAPTURE_FUNCTIONS if f not in have]
     result: dict[str, Any] = {
         "ok": not missing,
         "registered_toolsets": sorted(registered),
