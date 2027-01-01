@@ -14,6 +14,7 @@ path relative to Saved) and ``capture_status`` checks, without waiting, whether 
 from __future__ import annotations
 
 import json
+import shlex
 import time
 from collections.abc import Callable
 from dataclasses import asdict, is_dataclass
@@ -343,6 +344,38 @@ def build_contact_sheet_md(ue: Any, captures_json: str, title: str = "Contact sh
             "summary": f"contact sheet with {len(sidecars)} captures ({len(content)} chars)",
             "content": content,
             "count": len(sidecars),
+        }
+
+    return _run(call)
+
+
+def _cli_arg(value: str, what: str) -> str:
+    if not isinstance(value, str) or not value.strip() or len(value) > MAX_REF_CHARS:
+        raise CaptureError("invalid_path", f"{what} must be non-empty text")
+    if any(ch in value for ch in ("\n", "\r", "\0")):
+        raise CaptureError("invalid_path", f"{what} must be a single line")
+    return value
+
+
+def compare_command(ue: Any, reference: str, candidate: str, out_dir: str, limits: str = "") -> str:
+    """Return the command line that compares two captures outside the editor.
+
+    Nothing is run and no image is read: the agent runs the command in a shell.
+    """
+
+    def call() -> Any:
+        ref = _cli_arg(reference, "reference")
+        cand = _cli_arg(candidate, "candidate")
+        out = _cli_arg(out_dir, "out_dir")
+        argv = ["python", "-m", "ue_capture_toolset", "compare", "--out", out]
+        if limits:
+            argv += ["--limits", _cli_arg(limits, "limits")]
+        argv += ["--", ref, cand]
+        return {
+            "summary": "run this command outside the editor to compare the two captures",
+            "command": shlex.join(argv),
+            "argv": argv,
+            "exit_codes": "0 pass, 1 fail, 2 usage or input error, 3 not measured",
         }
 
     return _run(call)

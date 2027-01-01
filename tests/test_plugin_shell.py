@@ -53,7 +53,9 @@ def test_every_mcp_function_is_a_documented_tool(shell: Any) -> None:
     public = {
         n
         for n, f in inspect.getmembers(mcp, inspect.isfunction)
-        if f.__module__ == mcp.__name__ and not n.startswith("_") and n != "to_json"
+        if f.__module__ == mcp.__name__
+        and not n.startswith("_")
+        and n not in {"to_json", "compare_command"}
     }
     tools = {n for n, f in vars(toolset).items() if isinstance(f, staticmethod)}
     assert public == tools

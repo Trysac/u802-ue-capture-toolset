@@ -7,6 +7,11 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Added
+
+- Add `python -m ue_capture_toolset compare` (difference image, `capture-diff.v1` and `tool-report.v1` reports, exit codes 0/1/2/3), a `capture.v1` `.c4.json` record next to every capture, the `compare_command` MCP function and `docs/LIMITATIONS.md`.
+
+
 ## [0.2.0] - 2026-11-08
 
 ### Added

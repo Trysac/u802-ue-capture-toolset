@@ -1,0 +1,12 @@
+{
+  "cases": {
+    "equal": {"verdict": "pass", "exit_code": 0, "percent_over_tolerance": 0, "largest_region_px": 0, "mean_difference": 0, "failing": []},
+    "global_light": {"verdict": "fail", "exit_code": 1, "percent_over_tolerance": 100, "largest_region_px": 1024, "mean_difference": 13, "failing": ["largest_region_px", "mean_difference", "percent_over_tolerance"]},
+    "only_percent": {"verdict": "fail", "exit_code": 1, "percent_over_tolerance": 0.11, "largest_region_px": 1, "mean_difference": 0.11, "failing": ["percent_over_tolerance"]},
+    "only_region": {"verdict": "fail", "exit_code": 1, "percent_over_tolerance": 0.0813, "largest_region_px": 65, "mean_difference": 0.0813, "failing": ["largest_region_px"]},
+    "only_mean": {"verdict": "fail", "exit_code": 1, "percent_over_tolerance": 0, "largest_region_px": 0, "mean_difference": 1, "failing": ["mean_difference"]},
+    "eq_percent": {"verdict": "pass", "exit_code": 0, "percent_over_tolerance": 0.1, "largest_region_px": 1, "mean_difference": 0.1, "failing": []},
+    "eq_region": {"verdict": "pass", "exit_code": 0, "percent_over_tolerance": 0.08, "largest_region_px": 64, "mean_difference": 0.08, "failing": []},
+    "eq_mean": {"verdict": "pass", "exit_code": 0, "percent_over_tolerance": 0, "largest_region_px": 0, "mean_difference": 0.5, "failing": []}
+  }
+}
