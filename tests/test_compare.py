@@ -306,6 +306,47 @@ def test_different_sizes_fail_with_exit_1(tmp_path: Path) -> None:
     validate(report, schema("c5-tool-report.v1.schema.json"))
 
 
+def test_different_sizes_remove_an_earlier_diff(tmp_path: Path) -> None:
+    small = rgb_png(4, 4, base)
+    code, out = run_cli(tmp_path, small, small)
+    assert code == 0
+    assert (out / "capture-diff.json").exists()
+    code, out = run_cli(tmp_path, small, rgb_png(5, 4, base))
+    assert code == 1
+    assert not (out / "capture-diff.json").exists()
+    assert not (out / "diff.png").exists()
+
+
+def test_different_sizes_never_remove_an_input(tmp_path: Path) -> None:
+    (tmp_path / "ref.png").write_bytes(rgb_png(4, 4, base))
+    (tmp_path / "diff.png").write_bytes(rgb_png(5, 4, base))
+    outcome = run_compare(tmp_path / "ref.png", tmp_path / "diff.png", tmp_path)
+    assert outcome.verdict == "fail"
+    assert (tmp_path / "diff.png").exists()
+
+
+@pytest.mark.parametrize(
+    ("name", "digest"),
+    [
+        (
+            "c4-capture-diff.v1.schema.json",
+            "a292dc610bcfce3a9afbd44ac595b838fad72adb1785b44d687a7aaa09f7163b",
+        ),
+        (
+            "c4-capture.v1.schema.json",
+            "4fa5f454b7b32e9f02d1581c01241b1b8435d3e9632bb4f5b515bd185c7de94d",
+        ),
+        (
+            "c5-tool-report.v1.schema.json",
+            "f02112787ac614e62a795cd60e159a6399c6a4866e74eb1d4458455fc00cd3a2",
+        ),
+    ],
+)
+def test_contract_schemas_are_the_shared_originals(name: str, digest: str) -> None:
+    text = (ROOT / "schemas" / name).read_text(encoding="utf-8")
+    assert hashlib.sha256(text.encode("utf-8")).hexdigest() == digest
+
+
 def test_unreadable_file_exits_2(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     code, _ = run_cli(tmp_path, b"not a png", rgb_png(2, 2, base))
     assert code == 2

@@ -10,6 +10,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Added
 
 - Add `python -m ue_capture_toolset compare` (difference image, `capture-diff.v1` and `tool-report.v1` reports, exit codes 0/1/2/3), a `capture.v1` `.c4.json` record next to every capture, the `compare_command` MCP function and `docs/LIMITATIONS.md`.
+- Smoke test now starts with a Toolset Registry check of the four toolsets and the 7 CaptureToolset functions, writes a path-free evidence JSON, and a docs test keeps engine claims in line with evidence/.
 
 
 ## [0.2.0] - 2026-11-08

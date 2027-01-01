@@ -280,6 +280,19 @@ def _json_bytes(document: dict[str, Any]) -> bytes:
     return (json.dumps(document, indent=2, sort_keys=True) + "\n").encode("utf-8")
 
 
+def _remove_stale_diff(folder: Path, inputs: tuple[Path, Path]) -> None:
+    """Delete an earlier run's diff files, never one of the compared images."""
+    keep = {path.resolve() for path in inputs}
+    for name in ("diff.png", "capture-diff.json"):
+        target = folder / name
+        if target.resolve() in keep:
+            continue
+        try:
+            target.unlink(missing_ok=True)
+        except OSError as exc:
+            raise CaptureError("io_error", f"cannot remove the earlier {name}") from exc
+
+
 def run_compare(
     reference: str | Path,
     candidate: str | Path,
@@ -290,7 +303,8 @@ def run_compare(
 ) -> Outcome:
     """Compare two PNG captures and write ``diff.png``, ``capture-diff.json``, ``tool-report.json``.
 
-    Different sizes give a ``fail`` finding and no diff files besides the report.
+    Different sizes give a ``fail`` finding and no diff files besides the report; diff files left
+    in the folder by an earlier run are removed, so they cannot be read as this run's result.
 
     Raises:
         CaptureError: unreadable or unsupported input, or an invalid limits file (exit code 2).
@@ -309,6 +323,7 @@ def run_compare(
         raise CaptureError("io_error", "cannot create the output folder") from exc
     diff: dict[str, Any] | None = None
     if (ref.width, ref.height) != (cand.width, cand.height):
+        _remove_stale_diff(folder, (Path(reference), Path(candidate)))
         findings = [
             {
                 "rule": "size-mismatch",

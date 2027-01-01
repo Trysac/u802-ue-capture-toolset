@@ -1,17 +1,22 @@
 """In-editor smoke test (NOT collected by pytest). Run inside Unreal Editor 5.8 with the plugin on.
 
 Output Log > Cmd > Python:  py "<repo>/tests/ue_smoke.py"
-It writes ``<Project>/Saved/Smoke/u802-ue-capture-toolset.json`` with one entry per step. Because
-HighResShot is asynchronous, capture steps run one at a time from a Slate post-tick callback: each
-waits (without blocking the game thread) until the previous capture is ready or timed out. The
-report is rewritten after every step; ``finished`` is true at the end.
+It writes ``<Project>/Saved/Smoke/u802-ue-capture-toolset.json`` with one entry per step, and a
+path-free copy ``Saved/Smoke/evidence-<date>.json`` (repo, commit, engine, date, passed, total,
+steps) that a person copies into ``evidence/`` after the run. The first step, ``registry``,
+confirms in the Toolset Registry that the four toolsets and the 7 CaptureToolset functions are
+registered. Because HighResShot is asynchronous, capture steps run one at a time from a Slate
+post-tick callback: each waits (without blocking the game thread) until the previous capture is
+ready or timed out. The reports are rewritten after every step; ``finished`` is true at the end.
 It only writes new files under Saved/Captures and Saved/Smoke and may leave one camera actor named
 ``Pair_smoke-after`` in the level (legacy path); it never deletes anything.
 """
 
 import json
+import sys
 import time
 import traceback
+from datetime import datetime, timezone
 from pathlib import Path
 
 import unreal
@@ -19,43 +24,41 @@ import unreal
 REPO = "u802-ue-capture-toolset"
 TIMEOUT_S = 30.0
 
+try:
+    _HERE = Path(__file__).resolve().parent
+except NameError:  # some editor versions exec the script without __file__
+    _HERE = Path.cwd() / "tests"
+if str(_HERE) not in sys.path:
+    sys.path.insert(0, str(_HERE))
+
+import smoke_support  # noqa: E402
+
 
 def main() -> None:
-    from ue_capture_toolset import compat, mcp
-
     saved = Path(unreal.Paths.convert_relative_path_to_full(unreal.Paths.project_saved_dir()))
-    out_dir = saved / "Smoke"
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / f"{REPO}.json"
-    results = []
-    state = {"pending": None, "ids": [], "handle": None, "started": time.time()}
+    rec = smoke_support.Recorder(
+        REPO,
+        str(unreal.SystemLibrary.get_engine_version()),
+        saved,
+        smoke_support.read_commit(_HERE.parent),
+        datetime.now(timezone.utc).strftime("%Y-%m-%d"),
+    )
+    state = {"pending": None, "ids": [], "handle": None}
+    results = rec.results
 
-    def write(finished):
-        report = {
-            "repo": REPO,
-            "engine": unreal.SystemLibrary.get_engine_version(),
-            "saved_dir": str(saved),
-            "finished": finished,
-            "passed": sum(r["ok"] for r in results),
-            "total": len(results),
-            "steps": results,
-        }
-        target.write_text(json.dumps(report, indent=2), encoding="utf-8")
-        return report
+    # First step: the registry, before anything imports the toolset modules.
+    rec.step("registry", lambda: smoke_support.registry_step(unreal))
+
+    try:
+        from ue_capture_toolset import compat, mcp
+    except Exception:  # record the failure; the registry step is already saved
+        rec.add("import ue_capture_toolset", False, error=traceback.format_exc()[-2000:])
+        report = rec.write(True)
+        unreal.log(f"[smoke] {REPO}: {report['passed']}/{report['total']} ok -> {rec.target}")
+        return
 
     def step(name, fn):
-        started = time.time()
-        try:
-            value = fn()
-            parsed = json.loads(value) if isinstance(value, str) else value
-            ok = not (isinstance(parsed, dict) and "error" in parsed)
-            results.append({"step": name, "ok": ok, "result": parsed})
-        except Exception:  # the smoke test records every failure instead of stopping
-            parsed = None
-            results.append({"step": name, "ok": False, "error": traceback.format_exc()[-2000:]})
-        results[-1]["seconds"] = round(time.time() - started, 3)
-        write(False)
-        return parsed
+        return rec.step(name, fn)
 
     def shot(name, fn):
         parsed = step(name, fn)
@@ -105,21 +108,21 @@ def main() -> None:
                 if status.get("pending"):
                     return
                 ok = status.get("ready") == 1
-                results.append({"step": f"ready: {state['pending']}", "ok": ok, "result": status})
+                rec.add(f"ready: {state['pending']}", ok, result=status)
                 state["pending"] = None
-                write(False)
                 return
             if queue:
                 queue.pop(0)()
                 return
         except Exception:  # never leave the callback registered on failure
-            results.append({"step": "tick", "ok": False, "error": traceback.format_exc()[-2000:]})
+            rec.add("tick", False, error=traceback.format_exc()[-2000:])
         unreal.unregister_slate_post_tick_callback(state["handle"])
-        report = write(True)
-        unreal.log(f"[smoke] {REPO}: {report['passed']}/{report['total']} ok -> {target}")
+        report = rec.write(True)
+        unreal.log(f"[smoke] {REPO}: {report['passed']}/{report['total']} ok -> {rec.target}")
 
-    write(False)
+    rec.write(False)
     state["handle"] = unreal.register_slate_post_tick_callback(tick)
+    _ = (results, time)
 
 
 main()
