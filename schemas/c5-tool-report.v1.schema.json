@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portafolio.local/contratos/juegos/tool-report.v1.schema.json",
+  "title": "tool-report.v1",
+  "description": "Informe común de herramientas con comando. Los conjuntos MCP conservan su respuesta actual.",
+  "type": "object",
+  "required": ["tool", "tool_version", "date", "inputs", "config_sha256", "verdict", "findings", "summary"],
+  "additionalProperties": false,
+  "properties": {
+    "tool": {"type": "string", "minLength": 1, "maxLength": 120},
+    "tool_version": {"type": "string", "minLength": 1, "maxLength": 60},
+    "date": {"type": "string", "format": "date-time"},
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["path", "sha256"], "additionalProperties": false,
+        "properties": {
+          "path": {"type": "string", "minLength": 1, "maxLength": 300},
+          "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+        }
+      }
+    },
+    "config_sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "verdict": {"enum": ["pass", "fail", "advisory", "not_measured"]},
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule", "severity", "subject", "value", "limit", "message"],
+        "additionalProperties": false,
+        "properties": {
+          "rule": {"type": "string", "minLength": 1, "maxLength": 120},
+          "severity": {"enum": ["info", "warning", "error"]},
+          "subject": {"type": "string", "minLength": 1, "maxLength": 300},
+          "value": {"type": ["number", "string", "boolean", "null"]},
+          "limit": {"type": ["number", "string", "boolean", "null"]},
+          "message": {"type": "string", "minLength": 1, "maxLength": 300}
+        }
+      }
+    },
+    "summary": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^[^\\n]+$"}
+  }
+}

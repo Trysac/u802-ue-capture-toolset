@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portafolio.local/contratos/juegos/capture.v1.schema.json",
+  "title": "capture.v1",
+  "description": "Ficha de una captura de pantalla de juego.",
+  "type": "object",
+  "required": ["captured_at", "scene", "camera", "position", "resolution", "state", "seed", "version", "profile"],
+  "additionalProperties": false,
+  "properties": {
+    "captured_at": {"type": "string", "format": "date-time"},
+    "scene": {"type": "string", "minLength": 1, "maxLength": 200},
+    "camera": {"type": "string", "minLength": 1, "maxLength": 120},
+    "position": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": {"type": "number"}
+    },
+    "resolution": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "state": {"type": "string", "maxLength": 200},
+    "seed": {"type": ["integer", "string"]},
+    "version": {"type": "string", "minLength": 1, "maxLength": 60},
+    "profile": {"type": "string", "maxLength": 120},
+    "sha256": {"type": "string", "pattern": "^[a-f0-9]{64}$"}
+  }
+}

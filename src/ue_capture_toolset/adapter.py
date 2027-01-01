@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any
 
 from . import compat
+from .core.c4 import write_capture_record
 from .core.errors import CaptureError
 from .core.gitinfo import read_git_commit
 from .core.logscan import read_log_tail, recent_errors
@@ -210,6 +211,7 @@ def _request_shot(
     )
     sidecar_file = sidecar_path_for(image)
     write_sidecar(sidecar_file, sidecar)
+    write_capture_record(image, sidecar)
     ue.SystemLibrary.execute_console_command(
         _world(ue), f'HighResShot {width}x{height} filename="{target}"'
     )
@@ -439,10 +441,14 @@ def list_captures(ue: Any, saved_dir: str | Path, limit: int = 100) -> ListResul
     """List the newest ``limit`` capture sidecars (1 to ``MAX_LIST``), oldest first.
 
     ``ue`` is accepted for a uniform signature; listing only reads files. Unreadable sidecars
-    are counted in ``skipped``.
+    are counted in ``skipped``; the ``.c4.json`` records are not sidecars and are ignored.
     """
     count = max(1, min(limit, MAX_LIST))
-    files = sorted((Path(saved_dir) / "Captures").glob("*/*.json"))[-count:]
+    files = sorted(
+        p
+        for p in (Path(saved_dir) / "Captures").glob("*/*.json")
+        if not p.name.endswith(".c4.json")
+    )[-count:]
     found: list[Sidecar] = []
     skipped = 0
     for file in files:

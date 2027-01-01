@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://portafolio.local/contratos/juegos/capture-diff.v1.schema.json",
+  "title": "capture-diff.v1",
+  "description": "Comparación de dos capturas C4. Medidas: porcentaje y media con entero y redondeo a 4 decimales mitad hacia arriba; región en píxeles con 8 vecinos. Límites de partida: 0.1 %, 64 px, 0.5.",
+  "type": "object",
+  "required": ["reference", "candidate", "tolerance", "measures", "excluded_zones", "verdict"],
+  "additionalProperties": false,
+  "properties": {
+    "reference": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA-256 de la captura de referencia."},
+    "candidate": {"type": "string", "pattern": "^[a-f0-9]{64}$", "description": "SHA-256 de la captura candidata."},
+    "tolerance": {"type": "integer", "minimum": 0, "maximum": 255, "description": "Diferencia por canal máxima aceptada. Partida: 8."},
+    "alpha_ignored": {"type": "boolean"},
+    "alpha_opaque": {"type": "boolean"},
+    "measures": {
+      "type": "object",
+      "required": ["percent_over_tolerance", "largest_region_px", "mean_difference"],
+      "additionalProperties": false,
+      "properties": {
+        "percent_over_tolerance": {
+          "type": "object", "required": ["value", "limit"], "additionalProperties": false,
+          "properties": {"value": {"type": "number", "minimum": 0, "maximum": 100}, "limit": {"type": "number", "minimum": 0}}
+        },
+        "largest_region_px": {
+          "type": "object", "required": ["value", "limit", "neighbours"], "additionalProperties": false,
+          "properties": {"value": {"type": "integer", "minimum": 0}, "limit": {"type": "integer", "minimum": 0}, "neighbours": {"const": 8}}
+        },
+        "mean_difference": {
+          "type": "object", "required": ["value", "limit"], "additionalProperties": false,
+          "properties": {"value": {"type": "number", "minimum": 0}, "limit": {"type": "number", "minimum": 0}}
+        }
+      }
+    },
+    "excluded_zones": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["x", "y", "width", "height", "reason"], "additionalProperties": false,
+        "properties": {
+          "x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0},
+          "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+          "reason": {"type": "string", "minLength": 1, "maxLength": 200}
+        }
+      }
+    },
+    "verdict": {"enum": ["pass", "fail", "advisory", "not_measured"]}
+  }
+}
