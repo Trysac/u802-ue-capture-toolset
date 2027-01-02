@@ -1,5 +1,7 @@
 # ue-capture-toolset
 
+> **Level: L2.** Tested on 2027-01-01 inside Unreal Editor 5.8.4, on Windows: 15 of 15 smoke steps passed. CI does not run the engine. Results: [evidence/evidence-2027-01-01.json](evidence/evidence-2027-01-01.json). Limits: see the install section below.
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![CI](https://github.com/Trysac/u802-ue-capture-toolset/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/u802-ue-capture-toolset/actions/workflows/ci.yml)
 
