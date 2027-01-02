@@ -9,6 +9,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
+- Decision record 0006: function by function comparison with the official toolsets of Unreal Engine 5.8.4. It only proposes; no function changed.
 - Add `python -m ue_capture_toolset compare` (difference image, `capture-diff.v1` and `tool-report.v1` reports, exit codes 0/1/2/3), a `capture.v1` `.c4.json` record next to every capture, the `compare_command` MCP function and `docs/LIMITATIONS.md`.
 - Smoke test now starts with a Toolset Registry check of the four toolsets and the 7 CaptureTools functions, writes a path-free evidence JSON, and a docs test keeps engine claims in line with evidence/.
 
